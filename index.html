@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Engagement Invitation — Karanjeet Singh Saran & Abhijot Kaur Mann</title>
+    <title>Engagement Invitation — Karanjeet Singh Saran &amp; Abhijot Kaur Mann</title>
     <!-- WhatsApp & Social Link Preview -->
-<meta property="og:title" content="Engagement Invitation | Karanjeet Singh Saran & Abhijot Kaur Mann" />
-<meta property="og:description" content="Saturday, 23rd January, 2027 at 11:00 AM • Pan Classic, Near Bibiwala Chowk, Bathinda" />
-<meta property="og:image" content="https://ernavu.github.io/Karanjeet-Abhijot/preview.jpg" />
-<meta property="og:image:type" content="image/jpeg" />
-<meta property="og:image:width" content="600" />
-<meta property="og:image:height" content="900" />
-<meta property="og:url" content="https://ernavu.github.io/Karanjeet-Abhijot/" />
-<meta property="og:type" content="website" />
+    <meta property="og:title" content="Engagement Invitation | Karanjeet Singh Saran &amp; Abhijot Kaur Mann" />
+    <meta property="og:description" content="Saturday, 23rd January, 2027 at 11:00 AM • Pan Classic, Near Bibiwala Chowk, Bathinda" />
+    <meta property="og:image" content="https://ernavu.github.io/Karanjeet-Abhijot/preview.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="600" />
+    <meta property="og:image:height" content="900" />
+    <meta property="og:url" content="https://ernavu.github.io/Karanjeet-Abhijot/" />
+    <meta property="og:type" content="website" />
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Luxury Editorial & Calligraphic Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,7 +33,7 @@
             --peach-soft: #f5cbb8;
         }
 
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
         }
@@ -42,6 +42,7 @@
             margin: 0;
             padding: 0;
             min-height: 100vh;
+            min-height: 100dvh;
             background: radial-gradient(circle at 50% 25%, #234033 0%, #12241c 55%, #09130f 100%);
             font-family: 'Cormorant Garamond', Georgia, serif;
             color: var(--emerald-deep);
@@ -131,7 +132,7 @@
             position: relative;
             background: radial-gradient(ellipse at 50% 35%, #fffdf8 0%, #fbf5e8 58%, #f2e4ca 100%);
             border-radius: 210px 210px 24px 24px;
-            padding: 58px 24px 44px;
+            padding: 52px 14px 36px;
             box-shadow: 
                 0 12px 35px rgba(8, 18, 13, 0.55),
                 inset 0 0 0 2px #c8a252,
@@ -188,21 +189,6 @@
             font-family: 'Great Vibes', 'Alex Brush', cursive;
         }
 
-        /* Metallic Gold Foil Text Gradient */
-        .gold-foil-text {
-            background: linear-gradient(
-                135deg,
-                #475b2d 0%,
-                #687d39 28%,
-                #9e7b2f 52%,
-                #4f632e 78%,
-                #354721 100%
-            );
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.7));
-        }
-
         .emerald-script-text {
             background: linear-gradient(
                 145deg,
@@ -215,6 +201,27 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             filter: drop-shadow(0 1.5px 1px rgba(255, 252, 240, 0.85));
+        }
+
+        /* Single-row readable names & parent lines */
+        .name-text {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 700;
+            font-size: 1.75rem;
+            line-height: 1.15;
+            letter-spacing: 0.01em;
+            color: #2c4420;
+            white-space: nowrap;
+        }
+
+        .parent-text {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 700;
+            font-size: 14.2px;
+            line-height: 1.3;
+            letter-spacing: -0.005em;
+            color: #1d2f21;
+            white-space: nowrap;
         }
 
         /* Staggered Entrance Animations */
@@ -338,15 +345,394 @@
             opacity: 1;
             transform: translateX(-50%) translateY(0);
         }
+
+        /* ================= Fit card to screen height ================= */
+        .card-fit {
+            width: 380px;
+            transform-origin: top left;
+        }
+
+        .action-bar {
+            flex-wrap: nowrap !important;
+            transition: opacity 0.8s ease 0.1s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+        }
+
+        .action-bar .action-pill {
+            white-space: nowrap;
+        }
+
+        @media (max-width: 420px) {
+            .action-bar .action-pill {
+                padding: 7px 11px;
+                font-size: 10.5px;
+            }
+        }
+
+        /* ================= Clean Luxury Envelope Intro ================= */
+        body.envelope-active {
+            overflow: hidden;
+        }
+
+        body.envelope-active .card-stage {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        body.envelope-active .action-bar {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(14px);
+        }
+
+        /* Card content shown fully so the card pulled from the envelope matches seamlessly */
+        .static-card .reveal-item,
+        .static-card .reveal-scale {
+            opacity: 1;
+            transform: none;
+            transition: none;
+        }
+
+        .static-card .arch-draw-path {
+            animation: none;
+            stroke-dashoffset: 0;
+        }
+
+        .envelope-scene {
+            position: fixed;
+            inset: 0;
+            z-index: 80;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 28px;
+            background: transparent;
+            transition: opacity 0.9s ease, visibility 0.9s ease;
+        }
+
+        .envelope-scene.is-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .envelope-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.45rem;
+            color: #e3c16f;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+            transition: opacity 0.5s ease;
+        }
+
+        .envelope-wrap {
+            perspective: 1200px;
+            width: min(86vw, 360px);
+            aspect-ratio: 1.45 / 1;
+            margin-top: 64px;
+            animation: envFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes envFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            outline: none;
+            border-radius: 12px;
+        }
+
+        .envelope.is-open {
+            cursor: default;
+        }
+
+        .env-back {
+            position: absolute;
+            inset: 0;
+            border-radius: 12px;
+            background: linear-gradient(160deg, #1d3a2d 0%, #12271d 100%);
+            box-shadow:
+                0 28px 56px -10px rgba(0, 0, 0, 0.72),
+                0 0 0 1px rgba(227, 193, 111, 0.65),
+                inset 0 0 0 4px rgba(15, 32, 24, 0.7);
+            z-index: 1;
+        }
+
+        /* Clips the card at the envelope's bottom edge only, so it can rise freely out of the top */
+        .env-card-clip {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            clip-path: inset(-500% -60% 0 -60%);
+        }
+
+        .env-card {
+            position: absolute;
+            left: 7%;
+            top: 4%;
+            width: 86%;
+            transform-origin: top left;
+            will-change: transform;
+        }
+
+        .env-card .card-fit {
+            transform-origin: top left;
+        }
+
+        .env-back, .env-pocket, .env-flap {
+            will-change: transform, opacity;
+        }
+
+        .env-pocket {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            z-index: 3;
+            pointer-events: none;
+            filter: drop-shadow(0 -2px 4px rgba(0, 0, 0, 0.22));
+        }
+
+        .env-flap {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 56%;
+            z-index: 4;
+            transform-origin: top center;
+            transform: rotateX(0deg);
+            transition: transform 0.8s cubic-bezier(0.55, 0, 0.3, 1);
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+            pointer-events: none;
+        }
+
+        .env-flap svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            overflow: visible;
+        }
+
+        .env-seal {
+            position: absolute;
+            left: 50%;
+            top: 56%;
+            width: 60px;
+            height: 60px;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #c0544a 0%, #8f2b26 60%, #6b1d1a 100%);
+            box-shadow:
+                0 4px 12px rgba(0, 0, 0, 0.48),
+                inset 0 0 0 2.5px rgba(243, 215, 154, 0.35),
+                inset 0 -3px 6px rgba(0, 0, 0, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.5rem;
+            color: #f3d79a;
+            text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5);
+            z-index: 5;
+            transition: transform 0.5s ease, opacity 0.45s ease;
+            animation: sealPulse 2.2s ease-in-out infinite;
+        }
+
+        @keyframes sealPulse {
+            0%, 100% { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.48), 0 0 0 0 rgba(227, 193, 111, 0.45), inset 0 0 0 2.5px rgba(243, 215, 154, 0.35); }
+            50% { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.48), 0 0 0 12px rgba(227, 193, 111, 0), inset 0 0 0 2.5px rgba(243, 215, 154, 0.35); }
+        }
+
+        .envelope-hint {
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            letter-spacing: 0.3em;
+            color: #f6e7c4;
+            opacity: 0.85;
+            animation: hintBlink 1.8s ease-in-out infinite;
+            transition: opacity 0.4s ease;
+        }
+
+        @keyframes hintBlink {
+            0%, 100% { opacity: 0.45; }
+            50% { opacity: 1; }
+        }
+
+        /* Opening sequence states */
+        .envelope.is-open .env-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(1.4);
+            animation: none;
+        }
+
+        .envelope.is-open .env-flap {
+            transform: rotateX(180deg);
+        }
+
+        .envelope.flap-behind .env-flap {
+            z-index: 1;
+        }
+
+        .envelope-scene.is-opening .envelope-hint,
+        .envelope-scene.is-opening .envelope-title {
+            opacity: 0;
+            animation: none;
+        }
+
+        .envelope-scene.is-opening .envelope-wrap {
+            animation: none;
+        }
+
+        /* Calendar chooser sheet (desktop) */
+        .cal-sheet-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            background: rgba(5, 12, 9, 0.6);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .cal-sheet-backdrop.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .cal-sheet {
+            width: 100%;
+            max-width: 420px;
+            margin: 0 12px 24px;
+            padding: 18px;
+            border-radius: 18px;
+            background: #183026;
+            border: 1px solid #d4af5a;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
+            transform: translateY(30px);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .cal-sheet-backdrop.show .cal-sheet {
+            transform: translateY(0);
+        }
+
+        .cal-option {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 9999px;
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            letter-spacing: 0.12em;
+            color: #f6e7c4;
+            background: rgba(251, 246, 236, 0.08);
+            border: 1px solid rgba(227, 193, 111, 0.45);
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .cal-option:hover {
+            background: rgba(227, 193, 111, 0.22);
+            color: #fff;
+        }
     </style>
 </head>
-<body class="py-3 sm:py-6">
+<body class="envelope-active">
 
     <!-- Subtle Ambient Background Texture -->
     <div class="bg-ambient-pattern"></div>
 
+    <!-- Interactive Envelope Intro -->
+    <section id="envelopeScene" class="envelope-scene" aria-label="Sealed invitation envelope">
+        <p class="envelope-title">You're Invited</p>
+        <div class="envelope-wrap">
+            <div id="envelope" class="envelope" role="button" tabindex="0" aria-label="Tap to open the invitation">
+                <div class="env-back"></div>
+
+                <div class="env-card-clip" id="envCardClip" aria-hidden="true">
+                    <div class="env-card" id="envCard"></div>
+                </div>
+
+                <!-- Clean V-Pocket Envelope Front with crisp geometric folds -->
+                <svg class="env-pocket" viewBox="0 0 360 248" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="pocketSideLeft" x1="0" y1="0" x2="1" y2="0.5">
+                            <stop offset="0%" stop-color="#223f31"/>
+                            <stop offset="100%" stop-color="#193327"/>
+                        </linearGradient>
+                        <linearGradient id="pocketSideRight" x1="1" y1="0" x2="0" y2="0.5">
+                            <stop offset="0%" stop-color="#223f31"/>
+                            <stop offset="100%" stop-color="#193327"/>
+                        </linearGradient>
+                        <linearGradient id="pocketBottom" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#294839"/>
+                            <stop offset="100%" stop-color="#152d22"/>
+                        </linearGradient>
+                        <linearGradient id="goldEdge" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#b48a3e"/>
+                            <stop offset="50%" stop-color="#edd084"/>
+                            <stop offset="100%" stop-color="#b48a3e"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Left & Right Inner Side Flaps -->
+                    <polygon points="0,0 180,134 0,248" fill="url(#pocketSideLeft)"/>
+                    <polygon points="360,0 180,134 360,248" fill="url(#pocketSideRight)"/>
+
+                    <!-- Bottom Front Fold -->
+                    <polygon points="0,248 180,126 360,248" fill="url(#pocketBottom)"/>
+
+                    <!-- Clean Diagonal Side Seam Lines -->
+                    <line x1="0" y1="0" x2="180" y2="134" stroke="url(#goldEdge)" stroke-width="1.25" stroke-opacity="0.72"/>
+                    <line x1="360" y1="0" x2="180" y2="134" stroke="url(#goldEdge)" stroke-width="1.25" stroke-opacity="0.72"/>
+
+                    <!-- Clean Bottom Fold Seam Lines -->
+                    <polyline points="0,248 180,126 360,248" fill="none" stroke="#c8a252" stroke-width="1.15" stroke-opacity="0.55" stroke-linejoin="round"/>
+                </svg>
+
+                <!-- Clean Triangular Top Flap with Rounded Top Corners -->
+                <div class="env-flap" aria-hidden="true">
+                    <svg viewBox="0 0 360 139" preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="flapGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#2e5140"/>
+                                <stop offset="100%" stop-color="#1b382b"/>
+                            </linearGradient>
+                            <linearGradient id="flapGold" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0%" stop-color="#b48a3e"/>
+                                <stop offset="50%" stop-color="#f1d58a"/>
+                                <stop offset="100%" stop-color="#b48a3e"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M12,0 L348,0 Q360,0 356,9 L186,135 Q180,139 174,135 L4,9 Q0,0 12,0 Z" fill="url(#flapGrad)"/>
+                        <path d="M4,8 L174,134 Q180,138 186,134 L356,8" fill="none" stroke="url(#flapGold)" stroke-width="1.45" stroke-opacity="0.9" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <div class="env-seal" aria-hidden="true">K&amp;A</div>
+            </div>
+        </div>
+        <p class="envelope-hint">TAP TO OPEN</p>
+    </section>
+
     <!-- Main 3D Interactive Card Wrapper -->
     <main class="card-stage">
+        <div id="cardFit" class="card-fit static-card">
         <article id="invitationCard" class="invitation-card">
             
             <!-- Ambient Floating Petals & Gold Shimmer Particles -->
@@ -506,49 +892,49 @@
                         </div>
 
                         <!-- Header -->
-                        <p class="reveal-item font-cinzel text-[11px] sm:text-[12px] font-semibold tracking-[0.22em] text-[#283b2b] leading-relaxed uppercase max-w-[290px]" data-delay="280">
+                        <p class="reveal-item font-cinzel text-[13.5px] font-bold tracking-[0.14em] text-[#1d2f21] leading-[1.55] uppercase max-w-[300px]" data-delay="280">
                             YOU ARE CORDIALLY<br>INVITED TO ATTEND THE
                         </p>
 
                         <!-- Main Calligraphic Title: Engagement -->
-                        <h1 class="reveal-scale font-script emerald-script-text text-[3.35rem] sm:text-[3.85rem] leading-[1.08] mt-1 mb-0.5 px-2 select-none" data-delay="450">
+                        <h1 class="reveal-scale font-script emerald-script-text text-[3.5rem] leading-[1.05] mt-0.5 mb-0 px-2 select-none" data-delay="450">
                             Engagement
                         </h1>
 
                         <!-- "OF" Connector -->
-                        <p class="reveal-item font-cinzel text-[11px] sm:text-xs font-semibold tracking-[0.28em] text-[#4c5f35] uppercase my-1" data-delay="600">
+                        <p class="reveal-item font-cinzel text-[13px] font-bold tracking-[0.24em] text-[#3d5129] uppercase my-1" data-delay="600">
                             OF
                         </p>
 
-                        <!-- Groom's Name -->
-                        <h2 class="reveal-item font-script gold-foil-text text-[2.45rem] sm:text-[2.85rem] leading-[1.12] mt-0.5 px-1" data-delay="750">
+                        <!-- Groom's Name (Single Row) -->
+                        <h2 class="reveal-item name-text" data-delay="750">
                             Karanjeet Singh Saran
                         </h2>
 
-                        <!-- Groom's Parents -->
-                        <p class="reveal-item font-cormorant text-[14.5px] sm:text-[15.5px] font-semibold text-[#233627] tracking-[0.02em] mt-1" data-delay="880">
+                        <!-- Groom's Parents (Single Row) -->
+                        <p class="reveal-item parent-text mt-1" data-delay="880">
                             S/O Paramjit Singh Saran and Sukhwinder Kaur
                         </p>
 
                         <!-- "WITH" Ornamental Connector -->
                         <div class="reveal-item my-2.5 flex items-center justify-center gap-3 w-48" data-delay="1000">
                             <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#b48a3e]"></span>
-                            <span class="font-cinzel text-[11px] font-semibold tracking-[0.28em] text-[#6d5323]">WITH</span>
+                            <span class="font-cinzel text-[13px] font-bold tracking-[0.24em] text-[#5e4719]">WITH</span>
                             <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#b48a3e]"></span>
                         </div>
 
-                        <!-- Bride's Name -->
-                        <h2 class="reveal-item font-script gold-foil-text text-[2.45rem] sm:text-[2.85rem] leading-[1.12] px-1" data-delay="1120">
+                        <!-- Bride's Name (Single Row) -->
+                        <h2 class="reveal-item name-text" data-delay="1120">
                             Abhijot Kaur Mann
                         </h2>
 
-                        <!-- Bride's Parents -->
-                        <p class="reveal-item font-cormorant text-[14.5px] sm:text-[15.5px] font-semibold text-[#233627] tracking-[0.02em] mt-1" data-delay="1250">
+                        <!-- Bride's Parents (Single Row) -->
+                        <p class="reveal-item parent-text mt-1" data-delay="1250">
                             D/O Yadwinder Singh and Amritpal Kaur
                         </p>
 
                         <!-- Royal Botanical Motif Divider -->
-                        <div class="reveal-item royal-divider my-4" data-delay="1380">
+                        <div class="reveal-item royal-divider my-3" data-delay="1380">
                             <div class="royal-divider-line"></div>
                             <svg width="24" height="16" viewBox="0 0 24 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M12 1L14.5 6.5L20 8L14.5 9.5L12 15L9.5 9.5L4 8L9.5 6.5L12 1Z" fill="#526a34"/>
@@ -559,17 +945,17 @@
                         </div>
 
                         <!-- Date Block: SATURDAY | 23RD | JANUARY, 2027 -->
-                        <div class="reveal-item flex items-center justify-center gap-2.5 sm:gap-3.5 text-[#223526] my-0.5" data-delay="1500">
-                            <span class="font-cinzel text-[11px] sm:text-[12px] font-semibold tracking-[0.14em] uppercase">
+                        <div class="reveal-item flex items-center justify-center gap-2.5 text-[#1d2f21] my-0.5 whitespace-nowrap" data-delay="1500">
+                            <span class="font-cinzel text-[13.5px] font-bold tracking-[0.04em] uppercase">
                                 SATURDAY
                             </span>
-                            <span class="h-7 w-[1.2px] bg-[#b48a3e]/75"></span>
+                            <span class="h-8 w-[1.2px] bg-[#b48a3e]/75"></span>
                             <div class="flex items-start leading-none">
-                                <span class="font-cormorant text-[2.25rem] sm:text-[2.55rem] font-bold text-[#4a612d] tracking-tight">23</span>
-                                <span class="font-cinzel text-[10px] sm:text-[11px] font-bold text-[#4a612d] mt-1 ml-0.5">RD</span>
+                                <span class="font-cormorant text-[2.6rem] font-bold text-[#3b5124] tracking-tight">23</span>
+                                <span class="font-cinzel text-[12px] font-bold text-[#3b5124] mt-1 ml-0.5">RD</span>
                             </div>
-                            <span class="h-7 w-[1.2px] bg-[#b48a3e]/75"></span>
-                            <span class="font-cinzel text-[11px] sm:text-[12px] font-semibold tracking-[0.12em] uppercase">
+                            <span class="h-8 w-[1.2px] bg-[#b48a3e]/75"></span>
+                            <span class="font-cinzel text-[13.5px] font-bold tracking-[0.03em] uppercase">
                                 JANUARY, 2027
                             </span>
                         </div>
@@ -587,7 +973,7 @@
                                     <circle cx="12" cy="12" r="9.5"></circle>
                                     <polyline points="12 6.5 12 12 15.5 13.5"></polyline>
                                 </svg>
-                                <span class="font-cinzel text-[13px] sm:text-[14px] font-bold tracking-[0.14em] text-[#223526]">
+                                <span class="font-cinzel text-[16px] font-bold tracking-[0.1em] text-[#1d2f21]">
                                     11:00 AM
                                 </span>
                             </div>
@@ -600,8 +986,8 @@
                         </div>
 
                         <!-- Venue Block -->
-                        <div class="reveal-item mt-1 mb-3 px-2" data-delay="1750">
-                            <p class="font-cinzel text-[11.5px] sm:text-[12.5px] font-semibold tracking-[0.13em] text-[#223526] leading-[1.6] uppercase">
+                        <div class="reveal-item mt-1 mb-3 px-0" data-delay="1750">
+                            <p class="font-cinzel text-[13.5px] font-bold tracking-[0.02em] text-[#1d2f21] leading-[1.55] uppercase whitespace-nowrap">
                                 AT PAN CLASSIC,<br>
                                 NEAR BIBIWALA CHOWK, BATHINDA
                             </p>
@@ -617,12 +1003,12 @@
                         </div>
 
                         <!-- Footer Wishes -->
-                        <p class="reveal-item font-cormorant italic text-[17px] sm:text-[18.5px] font-semibold text-[#283b2b] mt-1.5" data-delay="1980">
+                        <p class="reveal-item font-cormorant italic text-[20px] font-bold text-[#1d2f21] mt-1" data-delay="1980">
                             With best wishes from
                         </p>
 
                         <!-- Saran Family Calligraphic Signature -->
-                        <h3 class="reveal-scale font-script emerald-script-text text-[2.6rem] sm:text-[3rem] leading-[1.1] mt-0.5 px-2" data-delay="2100">
+                        <h3 class="reveal-scale font-script emerald-script-text text-[2.8rem] leading-[1.1] mt-0.5 px-2" data-delay="2100">
                             Saran Family
                         </h3>
 
@@ -639,7 +1025,7 @@
                 </div>
 
                 <!-- Bottom Left & Right Royal Rose & Foliage Bouquets -->
-                <div class="floral-sway-left pointer-events-none absolute -bottom-2 -left-2 z-20 w-[118px] sm:w-[132px]">
+                <div class="floral-sway-left pointer-events-none absolute -bottom-2 -left-2 z-20 w-[124px]">
                     <svg viewBox="0 0 150 140" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto drop-shadow-lg">
                         <defs>
                             <radialGradient id="roseCoral" cx="45%" cy="40%" r="55%">
@@ -688,7 +1074,7 @@
                     </svg>
                 </div>
 
-                <div class="floral-sway-right pointer-events-none absolute -bottom-2 -right-2 z-20 w-[118px] sm:w-[132px] scale-x-[-1]">
+                <div class="floral-sway-right pointer-events-none absolute -bottom-2 -right-2 z-20 w-[124px] scale-x-[-1]">
                     <svg viewBox="0 0 150 140" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto drop-shadow-lg">
                         <!-- Emerald & Sage Botanical Leaves -->
                         <path d="M25 90 C10 62, 16 32, 34 22 C44 42, 40 70, 25 90 Z" fill="#3b5e43"/>
@@ -727,10 +1113,11 @@
 
             </div>
         </article>
+        </div>
     </main>
 
     <!-- Subtle Interactive Utility Bar Below Card (Keeps Card Frame Pure) -->
-    <nav aria-label="Invitation Actions" class="z-20 mt-2 mb-4 px-4 flex flex-wrap items-center justify-center gap-2.5 max-w-[460px] w-full">
+    <nav id="actionBar" aria-label="Invitation Actions" class="action-bar z-20 mt-1 mb-2 px-4 flex flex-wrap items-center justify-center gap-2.5 max-w-[460px] w-full">
         <button id="saveDateBtn" type="button" class="action-pill flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-cinzel tracking-wider cursor-pointer">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
@@ -758,6 +1145,16 @@
         </button>
     </nav>
 
+    <!-- Calendar Chooser (shown on desktop) -->
+    <div id="calSheet" class="cal-sheet-backdrop" role="dialog" aria-modal="true" aria-label="Add to calendar">
+        <div class="cal-sheet">
+            <p class="font-cinzel text-center text-[13px] tracking-[0.18em] text-[#e3c16f]">ADD TO CALENDAR</p>
+            <a id="calGoogle" class="cal-option" href="#" target="_blank" rel="noopener noreferrer">Google Calendar</a>
+            <button id="calIcs" type="button" class="cal-option">Apple / Outlook (.ics)</button>
+            <button id="calCancel" type="button" class="cal-option" style="border-color: transparent;">Cancel</button>
+        </div>
+    </div>
+
     <!-- Custom Non-Blocking Feedback Toast -->
     <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
 
@@ -780,39 +1177,16 @@
                 }, 3200);
             }
 
-            /* 1. Staggered Calligraphic & Editorial Entrance Sequence */
-            function triggerEntranceAnimations() {
-                const revealElements = document.querySelectorAll('.reveal-item, .reveal-scale');
-                const archPath = document.querySelector('.arch-draw-path');
-
-                // Reset states cleanly
-                revealElements.forEach(el => el.classList.remove('is-visible'));
-                if (archPath) {
-                    archPath.style.animation = 'none';
-                    archPath.offsetHeight; // trigger reflow
-                    archPath.style.animation = '';
-                }
-
-                // Trigger staggered reveal
-                revealElements.forEach(el => {
-                    const delay = parseInt(el.getAttribute('data-delay') || '0', 10);
-                    setTimeout(() => {
-                        el.classList.add('is-visible');
-                    }, delay);
-                });
-            }
-
-            /* 2. Ambient Floating Gold Shimmer & Soft Rose Petals Particle System */
+            /* Ambient Floating Gold Shimmer & Soft Rose Petals Particle System */
             let width = 0;
             let height = 0;
             let particles = [];
 
             function resizeCanvas() {
                 if (!card || !canvas) return;
-                const rect = card.getBoundingClientRect();
                 const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                width = rect.width;
-                height = rect.height;
+                width = card.offsetWidth;
+                height = card.offsetHeight;
                 canvas.width = width * dpr;
                 canvas.height = height * dpr;
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -824,7 +1198,7 @@
                 }
 
                 reset(initial = false) {
-                    this.isPetal = Math.random() < 0.28; // 28% soft rose petals, 72% gold dust motes
+                    this.isPetal = Math.random() < 0.28;
                     this.x = Math.random() * width;
                     this.y = initial ? Math.random() * height : -15;
                     this.size = this.isPetal ? (4.5 + Math.random() * 4) : (1.2 + Math.random() * 2.1);
@@ -853,7 +1227,6 @@
                     ctx.rotate(this.rotation);
 
                     if (this.isPetal) {
-                        // Delicate Blush/Peach Rose Petal Shape
                         ctx.globalAlpha = this.opacity;
                         const grad = ctx.createRadialGradient(0, 0, 1, 0, 0, this.size);
                         grad.addColorStop(0, '#ffd8c9');
@@ -865,7 +1238,6 @@
                         ctx.bezierCurveTo(-this.size * 0.8, this.size * 0.8, -this.size * 0.9, -this.size * 0.5, 0, -this.size);
                         ctx.fill();
                     } else {
-                        // Twinkling Antique Gold Shimmer Dust
                         const twinkle = 0.55 + 0.45 * Math.sin(tick * 0.04 + this.phase);
                         ctx.globalAlpha = this.opacity * twinkle;
                         ctx.fillStyle = '#e8c468';
@@ -881,7 +1253,7 @@
 
             function initParticles() {
                 resizeCanvas();
-                const count = 34; // Balanced density so text stays crystal clear
+                const count = 34;
                 particles = Array.from({ length: count }, () => new AmbientParticle(true));
             }
 
@@ -896,9 +1268,9 @@
                 requestAnimationFrame(animateParticles);
             }
 
-            /* 3. Subtle Interactive 3D Card Tilt on Pointer Move */
+            /* Subtle Interactive 3D Card Tilt on Pointer Move */
             function handlePointerMove(e) {
-                if (window.innerWidth < 640) return; // Keep mobile rock-solid for reading
+                if (window.innerWidth < 640) return;
                 const rect = card.getBoundingClientRect();
                 const x = (e.clientX - rect.left) / rect.width - 0.5;
                 const y = (e.clientY - rect.top) / rect.height - 0.5;
@@ -914,53 +1286,277 @@
             card.addEventListener('mousemove', handlePointerMove);
             card.addEventListener('mouseleave', resetCardTilt);
 
-            /* 4. Save the Date (.ics Calendar File Download) */
+            /* Save the Date — platform-aware calendar */
+            const EVENT = {
+                title: 'Engagement: Karanjeet Singh Saran & Abhijot Kaur Mann',
+                details: 'You are cordially invited to attend the Engagement of Karanjeet Singh Saran (S/O Paramjit Singh Saran and Sukhwinder Kaur) with Abhijot Kaur Mann (D/O Yadwinder Singh and Amritpal Kaur). With best wishes from Saran Family.',
+                location: 'Pan Classic, Near Bibiwala Chowk, Bathinda',
+                start: '20270123T053000Z',
+                end: '20270123T103000Z'
+            };
+            const ICS_FILE = 'engagement.ics';
+
+            const ua = navigator.userAgent || '';
+            const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+            const isAndroid = /Android/i.test(ua);
+
+            const googleCalUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+                + '&text=' + encodeURIComponent(EVENT.title)
+                + '&dates=' + EVENT.start + '/' + EVENT.end
+                + '&details=' + encodeURIComponent(EVENT.details)
+                + '&location=' + encodeURIComponent(EVENT.location)
+                + '&ctz=Asia/Kolkata';
+
+            function icsEscape(text) {
+                return text.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+            }
+
+            function foldLine(line) {
+                const parts = [];
+                while (line.length > 74) {
+                    parts.push(line.slice(0, 74));
+                    line = ' ' + line.slice(74);
+                }
+                parts.push(line);
+                return parts.join('\r\n');
+            }
+
+            function buildIcs() {
+                return [
+                    'BEGIN:VCALENDAR',
+                    'VERSION:2.0',
+                    'PRODID:-//Saran Family//Engagement Invitation//EN',
+                    'CALSCALE:GREGORIAN',
+                    'METHOD:PUBLISH',
+                    'BEGIN:VEVENT',
+                    'UID:karanjeet-abhijot-engagement-2027@saranfamily',
+                    'DTSTAMP:20261203T120000Z',
+                    'DTSTART:' + EVENT.start,
+                    'DTEND:' + EVENT.end,
+                    'SUMMARY:' + icsEscape(EVENT.title),
+                    'DESCRIPTION:' + icsEscape(EVENT.details),
+                    'LOCATION:' + icsEscape(EVENT.location),
+                    'BEGIN:VALARM',
+                    'TRIGGER:-P1D',
+                    'ACTION:DISPLAY',
+                    'DESCRIPTION:Engagement tomorrow at 11:00 AM',
+                    'END:VALARM',
+                    'END:VEVENT',
+                    'END:VCALENDAR'
+                ].map(foldLine).join('\r\n') + '\r\n';
+            }
+
+            function downloadIcsBlob() {
+                const blob = new Blob([buildIcs()], { type: 'text/calendar;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.setAttribute('download', 'Karanjeet_Abhijot_Engagement_23Jan2027.ics');
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(() => URL.revokeObjectURL(url), 1500);
+            }
+
+            function openIosCalendar() {
+                if (location.protocol.startsWith('http')) {
+                    window.location.href = new URL(ICS_FILE, location.href).href;
+                } else {
+                    window.location.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(buildIcs());
+                }
+            }
+
+            const calSheet = document.getElementById('calSheet');
+            const calGoogle = document.getElementById('calGoogle');
+            calGoogle.href = googleCalUrl;
+
+            function closeCalSheet() { calSheet.classList.remove('show'); }
+
+            calGoogle.addEventListener('click', () => {
+                closeCalSheet();
+                showToast('Opening Google Calendar…');
+            });
+            document.getElementById('calIcs').addEventListener('click', () => {
+                closeCalSheet();
+                downloadIcsBlob();
+                showToast('Calendar invite downloaded — open it to add');
+            });
+            document.getElementById('calCancel').addEventListener('click', closeCalSheet);
+            calSheet.addEventListener('click', (e) => { if (e.target === calSheet) closeCalSheet(); });
+
             saveDateBtn.addEventListener('click', () => {
                 try {
-                    const icsContent = [
-                        'BEGIN:VCALENDAR',
-                        'VERSION:2.0',
-                        'PRODID:-//Saran Family//Engagement Invitation//EN',
-                        'BEGIN:VEVENT',
-                        'UID:karanjeet-abhijot-engagement-2027@saranfamily',
-                        'DTSTAMP:20261203T120000Z',
-                        'DTSTART:20270123T053000Z',
-                        'DTEND:20270123T103000Z',
-                        'SUMMARY:Engagement: Karanjeet Singh Saran & Abhijot Kaur Mann',
-                        'DESCRIPTION:You are cordially invited to attend the Engagement of Karanjeet Singh Saran (S/O Paramjit Singh Saran and Sukhwinder Kaur) with Abhijot Kaur Mann (D/O Yadwinder Singh and Amritpal Kaur). With best wishes from Saran Family.',
-                        'LOCATION:Pan Classic, Near Bibiwala Chowk, Bathinda',
-                        'END:VEVENT',
-                        'END:VCALENDAR'
-                    ].join('\r\n');
-
-                    const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-                    const url = URL.createObjectURL(blob);
-                    const link = document.createElement('a');
-                    link.href = url;
-                    link.setAttribute('download', 'Karanjeet_Abhijot_Engagement_23Jan2027.ics');
-                    document.body.appendChild(link);
-                    link.click();
-                    document.body.removeChild(link);
-                    URL.revokeObjectURL(url);
-
-                    showToast('Calendar invite downloaded for Jan 23, 2027');
+                    if (isIOS) {
+                        showToast('Opening Calendar…');
+                        openIosCalendar();
+                    } else if (isAndroid) {
+                        showToast('Opening Google Calendar…');
+                        window.location.href = googleCalUrl;
+                    } else {
+                        calSheet.classList.add('show');
+                    }
                 } catch (err) {
-                    showToast('Saved: Saturday, 23rd January 2027 at 11:00 AM');
+                    showToast('Saturday, 23rd January 2027 at 11:00 AM');
                 }
             });
 
-            /* 5. Replay Entrance Animation */
-            replayBtn.addEventListener('click', () => {
-                triggerEntranceAnimations();
-                showToast('Replaying royal invitation reveal');
+            /* Envelope Opening Sequence */
+            const envelopeScene = document.getElementById('envelopeScene');
+            const envelope = document.getElementById('envelope');
+            const envelopeWrap = document.querySelector('.envelope-wrap');
+            const envCard = document.getElementById('envCard');
+            const envCardClip = document.getElementById('envCardClip');
+            const envParts = ['.env-back', '.env-pocket', '.env-flap'].map(s => envelope.querySelector(s));
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let envelopeTimers = [];
+            let runningAnims = [];
+            let envelopeOpening = false;
+            let cardClone = null;
+
+            function buildEnvelopeCard() {
+                const clone = cardFit.cloneNode(true);
+                clone.removeAttribute('id');
+                clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+                clone.querySelectorAll('canvas').forEach(el => el.remove());
+                envCard.replaceChildren(clone);
+                cardClone = clone;
+                layoutEnvelopeCard();
+            }
+
+            function layoutEnvelopeCard() {
+                if (!cardClone) return;
+                const s = envCard.offsetWidth / 380;
+                cardClone.style.transform = `scale(${s})`;
+                envCard.style.height = (cardClone.offsetHeight * s) + 'px';
+            }
+
+            function track(anim) {
+                runningAnims.push(anim);
+                return anim;
+            }
+
+            function openEnvelope() {
+                if (envelopeOpening) return;
+                envelopeOpening = true;
+                fitCardToScreen();
+                layoutEnvelopeCard();
+
+                const frozen = getComputedStyle(envelopeWrap).transform;
+                envelopeWrap.style.transform = frozen === 'none' ? '' : frozen;
+                envelopeScene.classList.add('is-opening');
+                envelope.classList.add('is-open');
+                envelopeTimers.push(setTimeout(() => envelope.classList.add('flap-behind'), 560));
+
+                const speed = reduceMotion ? 0.4 : 1;
+                const rise = envelope.offsetHeight * 0.62;
+                const riseAnim = track(envCard.animate(
+                    [{ transform: 'translateY(0px)' }, { transform: `translateY(${-rise}px)` }],
+                    { duration: 950 * speed, delay: 600 * speed, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }
+                ));
+                riseAnim.finished.then(() => morphIntoCard(rise, speed)).catch(() => {});
+            }
+
+            function morphIntoCard(rise, speed) {
+                const now = envCard.getBoundingClientRect();
+                const target = cardFit.getBoundingClientRect();
+                const k = target.width / now.width;
+                const tx = target.left - now.left;
+                const ty = target.top - now.top - rise;
+                const drop = window.innerHeight - envelope.getBoundingClientRect().top + 80;
+                const timing = { duration: 1300 * speed, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'forwards' };
+
+                const lift = track(envCard.animate([
+                    { transform: `translateY(${-rise}px)` },
+                    { transform: `translate(${tx}px, ${ty}px) scale(${k})` }
+                ], timing));
+
+                envParts.forEach(el => track(el.animate([
+                    { translate: '0 0', opacity: 1 },
+                    { translate: `0 ${drop * 0.55}px`, opacity: 1, offset: 0.55 },
+                    { translate: `0 ${drop}px`, opacity: 0 }
+                ], timing)));
+                track(envCardClip.animate([
+                    { clipPath: 'inset(-500% -60% 0px -60%)' },
+                    { clipPath: `inset(-500% -60% ${-drop}px -60%)` }
+                ], timing));
+
+                lift.finished.then(finishOpening).catch(() => {});
+            }
+
+            function finishOpening() {
+                document.body.classList.remove('envelope-active');
+                envelopeScene.style.display = 'none';
+                resizeCanvas();
+            }
+
+            function resetEnvelope() {
+                envelopeTimers.forEach(clearTimeout);
+                envelopeTimers = [];
+                runningAnims.forEach(a => a.cancel());
+                runningAnims = [];
+                envelopeOpening = false;
+                window.scrollTo({ top: 0 });
+                document.body.classList.add('envelope-active');
+                envelopeWrap.style.transform = '';
+                envelope.classList.remove('is-open', 'flap-behind');
+                envelopeScene.classList.remove('is-opening');
+                envelopeScene.style.display = '';
+            }
+
+            envelope.addEventListener('click', openEnvelope);
+            envelope.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openEnvelope();
+                }
             });
 
-            window.addEventListener('resize', resizeCanvas);
+            /* Replay: reseal the envelope */
+            replayBtn.addEventListener('click', () => {
+                resetEnvelope();
+            });
+
+            /* Scale the card so card + action bar fit in the viewport height */
+            const cardFit = document.getElementById('cardFit');
+            const cardStage = document.querySelector('.card-stage');
+            const actionBar = document.getElementById('actionBar');
+
+            function fitCardToScreen() {
+                const DESIGN_W = 380;
+                cardFit.style.transform = 'none';
+                const stageStyle = getComputedStyle(cardStage);
+                const padX = parseFloat(stageStyle.paddingLeft) + parseFloat(stageStyle.paddingRight);
+                const padY = parseFloat(stageStyle.paddingTop) + parseFloat(stageStyle.paddingBottom);
+                const barH = actionBar.offsetHeight + 16;
+                const availH = window.innerHeight - padY - barH;
+                const availW = Math.min(window.innerWidth, 470) - padX;
+                const natural = cardFit.offsetHeight;
+                const scale = Math.min(availW / DESIGN_W, availH / natural);
+                cardFit.style.transform = `scale(${scale})`;
+                cardStage.style.width = (DESIGN_W * scale + padX) + 'px';
+                cardStage.style.height = (natural * scale + padY) + 'px';
+            }
+
+            window.addEventListener('resize', () => {
+                fitCardToScreen();
+                layoutEnvelopeCard();
+                resizeCanvas();
+            });
+
+            function prepare() {
+                if (envelopeOpening) return;
+                fitCardToScreen();
+                buildEnvelopeCard();
+            }
+
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(prepare);
+            }
 
             window.onload = function () {
+                prepare();
                 initParticles();
                 animateParticles();
-                triggerEntranceAnimations();
             };
         })();
     </script>
